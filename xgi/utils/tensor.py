@@ -216,7 +216,7 @@ def ttsv2(pair_dict, edge_dict, r, a, n):
                         if u != v1 and u != v2:
                             _coefs = [1]
                             for i in range(1, r - l + 1):
-                                _coefs.append(_coefs[-1] * a[v1] / i)
+                                _coefs.append(_coefs[-1] * a[u] / i)
                             _coefs = np.array(_coefs)
                             _coefs[0] = 0
                             coefs = convolve(coefs, _coefs)[0 : r - 1]
