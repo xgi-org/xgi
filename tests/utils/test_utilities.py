@@ -445,6 +445,7 @@ def test_http_error(func, status_code):
     response = Mock()
     response.ok = False
     response.status_code = status_code
+    response.text = ""
 
     with patch("requests.get", return_value=response):
         with pytest.raises(
@@ -452,3 +453,34 @@ def test_http_error(func, status_code):
             match=f"HTTP response {status_code}",
         ):
             func("https://example.com/data.json")
+
+
+def test_requests_send_a_user_agent_that_names_xgi(mock_response):
+    with patch("requests.get", return_value=mock_response) as get:
+        request_from_url("https://example.com/data.json")
+
+    user_agent = get.call_args.kwargs["headers"]["User-Agent"]
+    assert user_agent == f"xgi/{xgi.__version__} (+https://github.com/xgi-org/xgi)"
+
+
+def test_http_error_message_includes_url_and_response_body():
+    response = Mock()
+    response.ok = False
+    response.status_code = 403
+    response.text = (
+        "<html><head><style>p {color: red}</style></head>"
+        "<body><p>Access restricted\n   due to unusual traffic</p>"
+        + "x" * 500
+        + "</body></html>"
+    )
+
+    with patch("requests.get", return_value=response):
+        with pytest.raises(XGIError) as excinfo:
+            request_from_url("https://example.com/data.json")
+
+    message = str(excinfo.value)
+    assert message.startswith(
+        "Error: HTTP response 403 from https://example.com/data.json: "
+        "Access restricted due to unusual traffic x"
+    )
+    assert len(message) < 300
