@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798449904516,
+  "lastUpdate": 1798451404963,
   "repoUrl": "https://github.com/xgi-org/xgi",
   "entries": {
     "XGI Benchmarks": [
@@ -7500,6 +7500,156 @@ window.BENCHMARK_DATA = {
             "unit": "iter/sec",
             "range": "stddev: 0.002142599791363107",
             "extra": "mean: 29.585739600000238 msec\nrounds: 10"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "angushushu@outlook.com",
+            "name": "Shu Hu",
+            "username": "angushushu"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "c7fb4cf0a48aeb01c1f1b651e7c61586519b4ec7",
+          "message": "issue #789 fix: change node value in ttsv2 for nonuniform hypergraphs (#790)\n\n* fix: use the right node value in ttsv2 for nonuniform hypergraphs\n\nThe convolution branch for diagonal entries used the value of the node\nbeing processed instead of the value of each other node in the edge.\nThis made z_eigenvector_centrality wrong for some hypergraphs with mixed\nedge sizes.\n\n* test: cover ttsv2 on nonuniform hypergraphs\n\nCheck that ttsv2 agrees with ttsv1, and replace an expected centrality\nthat came from a run that had not converged.\n\n---------\n\nCo-authored-by: angushushu <23127549+angushushu@users.noreply.github.com>",
+          "timestamp": "2026-12-28T10:48:42+01:00",
+          "tree_id": "b68583f8b99e858d16d3b1a0827bfc4c22879052",
+          "url": "https://github.com/xgi-org/xgi/commit/c7fb4cf0a48aeb01c1f1b651e7c61586519b4ec7"
+        },
+        "date": 1798451402118,
+        "tool": "pytest",
+        "benches": [
+          {
+            "name": "benchmarks/algorithms.py::test_connected",
+            "value": 105.93304053016122,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0003421370942449839",
+            "extra": "mean: 9.43992540000096 msec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/algorithms.py::test_clustering_coefficient",
+            "value": 87.77086285761364,
+            "unit": "iter/sec",
+            "range": "stddev: 0.00021028497063658828",
+            "extra": "mean: 11.39330260000122 msec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_construct_from_edgelist",
+            "value": 59.12358822996947,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0007543390617009124",
+            "extra": "mean: 16.913723099997924 msec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_construct_from_edgedict",
+            "value": 24.137260917534476,
+            "unit": "iter/sec",
+            "range": "stddev: 0.05098574265377793",
+            "extra": "mean: 41.429721599999425 msec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_construct_from_df",
+            "value": 23.477401586458516,
+            "unit": "iter/sec",
+            "range": "stddev: 0.03900610836874966",
+            "extra": "mean: 42.59415150000194 msec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_node_memberships",
+            "value": 1245.147194453079,
+            "unit": "iter/sec",
+            "range": "stddev: 0.00009847877235185087",
+            "extra": "mean: 803.1178999999611 usec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_edge_members",
+            "value": 26.39157970104729,
+            "unit": "iter/sec",
+            "range": "stddev: 0.07152348593701512",
+            "extra": "mean: 37.89087319999709 msec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_node_attributes",
+            "value": 25008.50289263379,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000003062121893057381",
+            "extra": "mean: 39.98639999736042 usec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_edge_attributes",
+            "value": 499.99935000071304,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000626155789690849",
+            "extra": "mean: 2.0000026000005278 msec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_degree",
+            "value": 13404.017184467146,
+            "unit": "iter/sec",
+            "range": "stddev: 0.00001641577531664879",
+            "extra": "mean: 74.60449999712182 usec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_nodestats_degree",
+            "value": 12517.602878810701,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000017378733001518094",
+            "extra": "mean: 79.88750000151867 usec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_edge_size",
+            "value": 374.3153491527923,
+            "unit": "iter/sec",
+            "range": "stddev: 0.00042319402994993603",
+            "extra": "mean: 2.671544199999687 msec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_isolates",
+            "value": 11651.100795570872,
+            "unit": "iter/sec",
+            "range": "stddev: 0.00000827615220374981",
+            "extra": "mean: 85.82880000318482 usec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_singletons",
+            "value": 256.26213689523826,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0001229669198061959",
+            "extra": "mean: 3.9022541999983673 msec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_copy",
+            "value": 19.21426543307918,
+            "unit": "iter/sec",
+            "range": "stddev: 0.04757420346520959",
+            "extra": "mean: 52.044664600001056 msec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_dual",
+            "value": 19.560316362688752,
+            "unit": "iter/sec",
+            "range": "stddev: 0.05872561412311424",
+            "extra": "mean: 51.123917500000005 msec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/generators.py::test_erdos_renyi",
+            "value": 19.494614783243527,
+            "unit": "iter/sec",
+            "range": "stddev: 0.002472732065204724",
+            "extra": "mean: 51.29621750000126 msec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/generators.py::test_fast_erdos_renyi",
+            "value": 53.64302208135804,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0017087280925213283",
+            "extra": "mean: 18.641753599999333 msec\nrounds: 10"
           }
         ]
       }
