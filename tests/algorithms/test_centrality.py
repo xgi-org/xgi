@@ -281,14 +281,11 @@ def test_z_eigenvector_centrality():
         max([abs(c[0] / c[i + 1] - _ratio(5, 7, kind="ZEC")) for i in range(29)]) < 1e-4
     )
 
-    H = xgi.Hypergraph([[1, 2], [2, 3, 4]])
-    c = xgi.z_eigenvector_centrality(H, max_iter=10000)
-    true_c = {
-        1: 0.45497398635982933,
-        2: 0.45900452108663403,
-        3: 0.04301074627676834,
-        4: 0.04301074627676829,
-    }
+    # By symmetry, c is proportional to (1, t, 1), where t^3 + 5t^2 - 4t - 5 = 0.
+    H = xgi.Hypergraph([[1, 2], [2, 3], [1, 2, 3]])
+    c = xgi.z_eigenvector_centrality(H, max_iter=1000)
+    t = max(np.roots([1, 5, -4, -5]).real)
+    true_c = {1: 1 / (2 + t), 2: t / (2 + t), 3: 1 / (2 + t)}
     for i in c:
         assert np.allclose(c[i], true_c[i])
 
