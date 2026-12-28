@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1794595577161,
+  "lastUpdate": 1798449904516,
   "repoUrl": "https://github.com/xgi-org/xgi",
   "entries": {
     "XGI Benchmarks": [
@@ -7350,6 +7350,156 @@ window.BENCHMARK_DATA = {
             "unit": "iter/sec",
             "range": "stddev: 0.0015445383149794037",
             "extra": "mean: 15.24853260000043 msec\nrounds: 10"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "1096704+leotrs@users.noreply.github.com",
+            "name": "Leo Torres",
+            "username": "leotrs"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "53f645c422efb6f7a4fbc2ef49a51a64600773df",
+          "message": "fix: send a User-Agent that names XGI in dataset downloads (#792)\n\nZenodo returns HTTP 403 to dataset downloads from some networks, which\nfails CI on unrelated PRs (issue #791). Zenodo announced that requests\nwith a generic User-Agent may be blocked, and requests from XGI carried\nthe default \"python-requests/x.y\".\n\nEvery request made by _get_with_retry now sends\n\"xgi/<version> (+https://github.com/xgi-org/xgi)\".\n\nThe error raised for a failed request now includes the URL and the\nstart of the response body, with HTML removed, so that a refusal\nstates the reason given by the host.\n\n\nClaude-Session: https://claude.ai/code/session_018B1YFcC23ybZASQcN7TaGj\n\nCo-authored-by: Claude Fable 5.2 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T10:23:55+01:00",
+          "tree_id": "9a4af3020b4773677725f40eca6573f36aece1ba",
+          "url": "https://github.com/xgi-org/xgi/commit/53f645c422efb6f7a4fbc2ef49a51a64600773df"
+        },
+        "date": 1798449902761,
+        "tool": "pytest",
+        "benches": [
+          {
+            "name": "benchmarks/algorithms.py::test_connected",
+            "value": 102.28084965068356,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0004652169022804486",
+            "extra": "mean: 9.777001300001587 msec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/algorithms.py::test_clustering_coefficient",
+            "value": 62.09156710459769,
+            "unit": "iter/sec",
+            "range": "stddev: 0.00024104986279394405",
+            "extra": "mean: 16.1052466000001 msec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_construct_from_edgelist",
+            "value": 41.098185603876935,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0007383967353071985",
+            "extra": "mean: 24.331974400000433 msec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_construct_from_edgedict",
+            "value": 19.228682770776057,
+            "unit": "iter/sec",
+            "range": "stddev: 0.05816893358571631",
+            "extra": "mean: 52.00564239999892 msec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_construct_from_df",
+            "value": 16.538922427976193,
+            "unit": "iter/sec",
+            "range": "stddev: 0.039925354849512484",
+            "extra": "mean: 60.46343130000196 msec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_node_memberships",
+            "value": 1194.4313222934318,
+            "unit": "iter/sec",
+            "range": "stddev: 0.00015867639860680957",
+            "extra": "mean: 837.21849999705 usec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_edge_members",
+            "value": 22.114507028817577,
+            "unit": "iter/sec",
+            "range": "stddev: 0.08222687403718998",
+            "extra": "mean: 45.21918569999741 msec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_node_attributes",
+            "value": 17307.685651095468,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000004346626300294938",
+            "extra": "mean: 57.77779999931454 usec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_edge_attributes",
+            "value": 288.92849970212836,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0007406418859121941",
+            "extra": "mean: 3.461063899999317 msec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_degree",
+            "value": 11162.670244736732,
+            "unit": "iter/sec",
+            "range": "stddev: 0.00000778371397237642",
+            "extra": "mean: 89.58429999950113 usec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_nodestats_degree",
+            "value": 10613.705690724024,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000005508710006299286",
+            "extra": "mean: 94.2177999974092 usec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_edge_size",
+            "value": 248.08101274019626,
+            "unit": "iter/sec",
+            "range": "stddev: 0.00024981083603259764",
+            "extra": "mean: 4.030941299998858 msec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_isolates",
+            "value": 8430.388177060242,
+            "unit": "iter/sec",
+            "range": "stddev: 0.00000992398327011174",
+            "extra": "mean: 118.61850000229879 usec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_singletons",
+            "value": 181.1979708146337,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0002530884465827457",
+            "extra": "mean: 5.51882560000081 msec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_copy",
+            "value": 12.818477542090939,
+            "unit": "iter/sec",
+            "range": "stddev: 0.06145311018331305",
+            "extra": "mean: 78.01238459999524 msec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/core.py::test_dual",
+            "value": 13.826472504941675,
+            "unit": "iter/sec",
+            "range": "stddev: 0.07247907338927334",
+            "extra": "mean: 72.32502720000298 msec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/generators.py::test_erdos_renyi",
+            "value": 11.785637896259463,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0030709112715706036",
+            "extra": "mean: 84.84903480000696 msec\nrounds: 10"
+          },
+          {
+            "name": "benchmarks/generators.py::test_fast_erdos_renyi",
+            "value": 33.800067651511135,
+            "unit": "iter/sec",
+            "range": "stddev: 0.002142599791363107",
+            "extra": "mean: 29.585739600000238 msec\nrounds: 10"
           }
         ]
       }
