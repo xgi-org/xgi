@@ -1,5 +1,6 @@
 """General utilities."""
 
+import re
 import time
 from collections import defaultdict
 from copy import deepcopy
@@ -17,6 +18,11 @@ from xgi.exception import IDNotFound, XGIError
 # (bad URL, missing dataset) that will not be fixed by waiting.
 _HTTP_RETRY_ATTEMPTS = 3
 _HTTP_RETRY_BACKOFF_SECONDS = (1.0, 2.0, 4.0)
+
+# Zenodo may refuse requests that carry a generic User-Agent such as
+# "python-requests/x.y" (see issue #791), so every request names XGI.
+_USER_AGENT_TEMPLATE = "xgi/{version} (+https://github.com/xgi-org/xgi)"
+_HTTP_ERROR_BODY_CHARS = 200
 
 __all__ = [
     "IDDict",
@@ -255,14 +261,22 @@ def _get_with_retry(url, retries=_HTTP_RETRY_ATTEMPTS, sleep=time.sleep):
     ``retries`` times total with exponential backoff from
     ``_HTTP_RETRY_BACKOFF_SECONDS``. Values of ``retries`` larger than the
     backoff schedule reuse the last entry.
+
+    Every request sends a User-Agent that names XGI. The error raised for
+    a failed request includes the start of the response body, because some
+    hosts give the reason for a refusal there.
     """
     import requests
 
+    from .. import __version__
+
+    headers = {"User-Agent": _USER_AGENT_TEMPLATE.format(version=__version__)}
     retries = max(1, int(retries))
     last_status = None
+    last_body = ""
     for attempt in range(retries):
         try:
-            r = requests.get(url)
+            r = requests.get(url, headers=headers)
         except requests.ConnectionError:
             if attempt == retries - 1:
                 raise XGIError("Connection Error!")
@@ -272,12 +286,27 @@ def _get_with_retry(url, retries=_HTTP_RETRY_ATTEMPTS, sleep=time.sleep):
         if r.ok:
             return r
         last_status = r.status_code
+        last_body = _response_body_summary(r.text)
         if 500 <= r.status_code < 600 and attempt < retries - 1:
             sleep(_backoff_for_attempt(attempt))
             continue
         break
 
-    raise XGIError(f"Error: HTTP response {last_status}")
+    message = f"Error: HTTP response {last_status} from {url}"
+    if last_body:
+        message += f": {last_body}"
+    raise XGIError(message)
+
+
+def _response_body_summary(text):
+    """Return the start of a response body as one line of plain text.
+
+    HTML tags, scripts and styles are removed, because an HTML error page
+    starts with markup that does not describe the error.
+    """
+    text = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", str(text))
+    text = re.sub(r"(?s)<[^>]*>", " ", text)
+    return " ".join(text.split())[:_HTTP_ERROR_BODY_CHARS]
 
 
 def _backoff_for_attempt(attempt):
