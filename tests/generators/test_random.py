@@ -24,6 +24,40 @@ def test_chung_lu_hypergraph():
         _ = xgi.chung_lu_hypergraph({1: 1, 2: 2}, {1: 2, 2: 2})
 
 
+def test_chung_lu_hypergraph_edge_size_expectations():
+    k1 = {i: 1 for i in range(16)}
+    k2 = {0: 5, 1: 4, 2: 3, 3: 2, 4: 1, 5: 1}
+    n_trials = 2000
+    sums = {e: 0 for e in k2}
+    for seed in range(n_trials):
+        H = xgi.chung_lu_hypergraph(k1, k2, seed=seed)
+        for e in k2:
+            sums[e] += len(H._edge[e]) if e in H._edge else 0
+    for e, target in k2.items():
+        observed = sums[e] / n_trials
+        assert abs(observed - target) < 0.25, f"edge {e}: {observed} vs {target}"
+
+
+def test_dcsbm_hypergraph_edge_size_expectations():
+    k1 = {i: 1 for i in range(6)}
+    k2 = {0: 3, 1: 1, 2: 2, 3: 0}
+    g1 = {0: 0, 1: 0, 2: 0, 3: 1, 4: 1, 5: 1}
+    g2 = {0: 0, 1: 0, 2: 1, 3: 1}
+    omega = np.array([[4, 0], [0, 2]])
+    # Expected sizes: edge 0 gets 3 * 1 * 4 / (3 * 4) * 3 = 3.0; edge 2 gets 2 * 1 * 2 / (3 * 2) * 3 = 2.0
+    n_trials = 1000
+    sums = {0: 0, 1: 0, 2: 0}
+    for seed in range(n_trials):
+        H = xgi.degree_corrected_stochastic_block_model_hypergraph(
+            k1, k2, g1, g2, omega, seed=seed
+        )
+        for e in sums:
+            sums[e] += len(H._edge[e]) if e in H._edge else 0
+    assert abs(sums[0] / n_trials - 3.0) < 0.1
+    assert abs(sums[1] / n_trials - 1.0) < 0.1
+    assert abs(sums[2] / n_trials - 2.0) < 0.1
+
+
 def test_degree_corrected_stochastic_block_model_hypergraph():
     n = 50
     k1 = {i: random.randint(1, n) for i in range(n)}

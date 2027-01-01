@@ -270,7 +270,7 @@ def chung_lu_hypergraph(k1, k2, seed=None):
 
         while j < m:
             if p != 1:
-                j += geometric(p, rng=rng)
+                j += geometric(p, rng=rng) - 1
             if j < m:
                 v = edge_labels[j]
                 q = min((k1[u] * k2[v]) / S, 1)
@@ -408,7 +408,7 @@ def degree_corrected_stochastic_block_model_hypergraph(
                 p = min(k1[u] * k2[v] * group_constant, 1)
                 while j < len(community2_nodes[group2]):
                     if p != 1:
-                        j += geometric(p, rng=rng)
+                        j += geometric(p, rng=rng) - 1
                     if j < len(community2_nodes[group2]):
                         v = community2_nodes[group2][j]
                         q = min((k1[u] * k2[v]) * group_constant, 1)
